@@ -1,0 +1,25 @@
+Warraq offline spelling data and engine
+=======================================
+Arabic: AyaSpell hunspell-ar, by Taha Zerrouki and Mohamed Kebdani,
+packaged by Ahmad Farghal for OpenOffice/LibreOffice. The ar.dic and
+ar.aff in resources/app.asar/spelling are unmodified source files.
+Source: https://github.com/LibreOffice/dictionaries/tree/951bb429a4d846699b02e7adb4fc6fca128c6bae/ar
+Original project: https://sourceforge.net/projects/ayaspell/
+The original package offers GPL 2.0+, LGPL 2.1+ and MPL 1.1+ alternatives.
+This distribution uses MPL 1.1 and carries the upstream notice and full
+license below. Warraq does not restrict recipients' rights in the dictionary.
+
+British English: en_GB-ise, SCOWL dictionaries 2020.12.07 (5ef55f9),
+as packaged unmodified in dictionary-en-gb 3.0.0. Its MIT/BSD notices
+are listed under dictionary-en-gb in Warraq's component licenses.
+Source: https://registry.npmjs.org/dictionary-en-gb/-/dictionary-en-gb-3.0.0.tgz
+SCOWL: https://github.com/en-wl/wordlist
+
+Engine: Hunspell-asm 4.0.2 by OJ Kwon (MIT), linked with the unmodified
+packaged Hunspell spellchecking engine (GPL/LGPL/MPL; distributed here
+under MPL 1.1, no additional restrictions on the covered code).
+Wrapper source: https://registry.npmjs.org/hunspell-asm/-/hunspell-asm-4.0.2.tgz
+Upstream executable's engine source and build scripts:
+https://github.com/kwonoj/docker-hunspell-wasm/tree/fc6a952fd11ae95f4bce4118c1b41f5bee3d91d1
+Upstream source download:
+https://github.com/kwonoj/docker-hunspell-wasm/archive/fc6a952fd11ae95f4bce4118c1b41f5bee3d91d1.tar.gz

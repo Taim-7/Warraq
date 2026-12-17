@@ -1,0 +1,11 @@
+node_modules
+.corpus-cache/
+dist/
+test-results/
+*.log
+.env*
+*.warraq.json
+*.docx
+*.pdf
+
+.dictionary-cache/

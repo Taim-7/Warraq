@@ -1,0 +1,23 @@
+وَرّاق | Arabic Book Authoring 0.14.0
+نسخة سطح المكتب التجريبية لنظام Windows
+
+شغّل Warraq-Setup-x64.exe ثم افتح Warraq من قائمة ابدأ. المثبّت غير موقّع؛ لا تعطّل حماية Windows.
+
+١. ابدأ بكتاب جديد، أو استورد ملف Word أو PDF من شاشة البداية. الاستيراد ينشئ كتابًا جديدًا قابلًا للتحرير ولا يغيّر الملف الأصلي. تراجع من تقرير الاستيراد الصفحات الملتبسة في PDF؛ تحتاج الصفحات المصوّرة إلى OCR أولًا.
+٢. في «إدراج»، يفتح «القرآن» قائمة السور، و«السنة» إحدى عشرة مجموعة حديثية. لكلٍّ منهما بحث مستقل. «مكتبة الكتب» تبحث في الشاملة بالعبارة والمؤلف والعنوان، وتفتح رابط صفحة معيّنة. الكتب المستوردة والاقتباسات الخاصة تبقى على الجهاز. ظلّل كلمة كاملة أو أكثر ثم اختر «داخل الفقرة» بحاشية أو «في إطار مستقل».
+٣. الكتابة مسودة متصلة. اضغط «صفحات الطباعة» أسفل الشاشة أو في «عرض» لرؤية صفحات PDF الحقيقية وأرقامها. Ctrl+Enter يضيف فاصل صفحات. Tab عند أول فقرة عادية يضبط المسافة البادئة مرةً، ولا يملأ السطر بمسافات. استعمل أزرار العبارات في الشريط أو «الصفحة الرئيسية ← عبارات ورموز».
+٤. «مراجعة ← التدقيق الإملائي» (F7) يراجع الفصل المفتوح بالعربية والإنجليزية البريطانية. لا يعدّل النص دون اختيارك. يمكنك تجاهل اسم أو إضافته إلى قاموسك.
+٥. «عرض ← مساحة الترجمة ← ترجمة تلقائية» يعرض نماذج Ollama المحلّية المثبّتة. تعطيل السحابة في Ollama شرط لبدء الترجمة، لا لإظهار الأسماء. راجع مسودة الترجمة قبل تصديرها.
+٦. «مكتبتي ← المحذوفات» تتيح الاستعادة أو الحذف النهائي بعد كتابة كلمة التأكيد. الحذف يطال نسخة ورّاق وحدها. Ctrl+Shift+S يحفظ نسخة احتياطية مستقلة.
+٧. «تصدير» يتيح الكتاب كله في ملف واحد أو كل مجلد في PDF مستقل. الفهرس في الأخير. اختر «صفحات محدّدة · PDF» لحفظ أوراق مثل ١٧–١٩. الملاحظات من نوع شرح أو ترجمة أو مرجع تظهر أسفل صفحتها في PDF بعد التحقق من موضعها؛ تبقى الحواشي الرقمية القديمة في آخر فصولها. في Word الحواشي على صفحاتها.
+
+English
+Install the unsigned preview; do not disable Windows security. The landing screen starts a new book or imports an editable copy of a DOCX/selectable-text PDF. Scans still need OCR. Use Insert → Qur’an, Sunnah, or Book library for independent research and book searches. Choose inline or boxed quotations. Print pages shows actual numbered A5/A4 PDF sheets; the editor scrolls continuously. Ctrl+Enter inserts a real page break. Review → Spelling (F7) checks English (UK) and Arabic without changing words automatically. My library → Trash is separate from the books shelf and supports restore or individually confirmed deletion. Ctrl+Shift+S saves a standalone backup. Auto translate lists installed local Ollama models; generation needs local-only mode and explicit permission. See Help for source and component licenses.
+
+Qur’an text: Tanzil Uthmani v1.1 © 2007–2026 Tanzil Project, https://tanzil.net/docs/Text_License. Eleven named hadith editions: Samt open-hadith-data v0.1.0 contributed data and structure (CC BY 4.0). See Source acknowledgements or the source notes for exact attribution. No manuscript uploads.
+
+إعدادات ورّاق: اختر مظهرًا فاتحًا أو داكنًا أو اتبع النظام، وخصّص اختصارات الصفحة الرئيسية. لا يتغيّر لون ورق القراءة أو التصدير. اكتب نسبة التكبير (٣٥–١٦٠) أو استخدم + و− أسفل المسودة. يعيد Ctrl+0 النسبة إلى ١٠٠٪، ويمكن تعطيل Ctrl مع عجلة الفأرة من الإعدادات. «عرض» يجمع المعاينة المتصلة وصفحات الطباعة.
+
+Warraq settings: choose System default, Light, or Dark and pin optional Home commands. Draft appearance does not recolour reading paper or exported files. Enter a draft zoom from 35–160% or use the status bar +/−; Ctrl+0 resets it. Ctrl + mouse wheel can be turned off in Settings. View contains Continuous reading preview and Print pages. File retains Save backup; examples are under View and My library.
+
+في «تخطيط»، اختر صفحة واحدة أو صفحتين لعرض صفحات الطباعة الفعلية. في «مراجع»، اختر حاشية مترجم (T) أو إيضاحًا (E) أو مرجعًا (R) مباشرة. من هناك يمكنك تعديل عناوين الحواشي للكتاب.

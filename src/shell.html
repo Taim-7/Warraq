@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__HASH__'; style-src 'unsafe-inline'; img-src data: blob:; font-src data: blob:; worker-src blob:; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="warraq-version" content="__WARRAQ_VERSION__">
+  <meta name="referrer" content="no-referrer">
+  <title>وَرّاق | Arabic Book Authoring</title>
+  <style>__CSS__</style>
+</head>
+<body>
+  <header class="top desktop-top">
+    <button class="wordmark" data-action="library" aria-label="المكتبة">
+      <svg viewBox="0 0 40 43" width="33" height="36" aria-hidden="true">
+        <path fill="#17594d" d="M19.9 42C16 36.5 8.5 34 2 33.3V9.6c7.2 1.6 11 5.7 13.2 9.4v11.2c-2.8-2.8-5.8-4-8.5-4.8V29c5.2 1.5 10.6 5.2 13.2 10 2.5-4.8 7.5-8.4 13.4-10v-3.6c-3.8.9-6.8 3-8.5 4.8V19C27 15.3 30.8 11.2 38 9.6v23.7c-6.6.7-14.8 3.5-18.1 8.7Z"/>
+        <path fill="#aa7937" d="m20 1 5.5 11L20 17.8 14.5 12Z"/>
+        <path fill="#17594d" d="m17.7 17.8 2.3 2.6 2.3-2.6v13.5L20 35l-2.3-3.7Z"/>
+      </svg><span>وَرّاق</span></button>
+    <div class="top-title" id="top-title" hidden>
+      <button class="book-title" data-action="setup" title="إعداد الكتاب"><bdi id="title"></bdi><i data-icon="pencil"></i></button>
+      <span id="saved" role="status"></span>
+    </div>
+    <div class="spacer"></div>
+    <div class="top-quick" id="top-quick" aria-label="أوامر سريعة" hidden>
+      <button type="button" class="small" data-action="save" aria-label="حفظ" title="حفظ (Ctrl+S)"><i data-icon="save"></i></button>
+      <button type="button" class="small" data-action="preview" aria-label="معاينة القراءة" title="معاينة القراءة"><i data-icon="eye"></i></button>
+      <button type="button" class="small" data-action="write" aria-label="العودة إلى التحرير" title="العودة إلى التحرير" hidden><i data-icon="pencil"></i></button>
+    </div>
+    <div class="top-end">
+      <button class="small" data-action="settings" aria-label="اللغة والإعدادات" title="اللغة والإعدادات"><i data-icon="brush"></i></button>
+      <button class="small" data-action="help" aria-label="الدليل" title="الدليل"><i data-icon="help"></i></button>
+      <button class="primary" id="export-top" data-action="export" hidden><i data-icon="download"></i><span>تصدير</span></button>
+    </div>
+  </header>
+  <section id="welcome" hidden></section>
+  <section id="workbench" hidden>
+    <section id="ribbon" aria-label="شريط أوامر الكتاب"></section>
+    <div class="desk">
+      <aside id="sidebar" aria-label="جزء التنقل">
+        <nav id="tabs" aria-label="لوحات العمل">
+          <button data-tab="outline"><i data-icon="tree"></i><span>الفصول</span></button>
+          <button data-tab="notes"><i data-icon="notes"></i><span>الحواشي</span></button>
+          <button data-tab="quotes"><i data-icon="quote"></i><span>الاقتباسات</span></button>
+        </nav>
+        <section id="panel"></section>
+        <div class="sidebar-base">
+          <button data-action="volumes"><i data-icon="library"></i><span>المجلدات</span></button>
+          <button data-action="backup" aria-label="نسخة احتياطية" title="نسخة احتياطية"><i data-icon="backup"></i></button>
+        </div>
+      </aside>
+      <main>
+        <div class="chapter-bar">
+          <span class="eyebrow" id="chapter-label"></span>
+          <bdi id="chapter-title"></bdi><div class="spacer"></div>
+          <span id="draft-mode-label" class="draft-mode-label"></span>
+          <button type="button" class="small" data-action="toggle-sidebar" aria-label="إظهار أو إخفاء جزء التنقل" title="إظهار أو إخفاء جزء التنقل"><i data-icon="side"></i></button>
+        </div>
+        <div id="viewport">
+          <div class="sheet" id="sheet" dir="rtl" lang="ar">
+            <div class="running edit-running" id="running" tabindex="0" role="button"></div>
+            <div id="editor"></div>
+            <div id="sheet-notes"></div>
+            <div id="running-footer" class="edit-running running-footer" tabindex="0" role="button"></div>
+          </div>
+        </div>
+        <footer>
+          <span id="counts"></span><span class="spacer"></span>
+          <button data-action="page-proof" class="status-page-proof"><i data-icon="eye"></i><span>معاينة الصفحات</span></button>
+          <button id="layout-id" data-action="layout" title="إعداد الصفحة"></button><span class="sep"></span>
+          <div class="zoom" dir="ltr">
+            <button data-action="minus" aria-label="تصغير"><i data-icon="minus"></i></button>
+            <label class="zoom-value"><input id="zoom" type="text" inputmode="numeric" maxlength="5" value="100" aria-label="نسبة تكبير المسودة"><span aria-hidden="true">%</span></label>
+            <button data-action="plus" aria-label="تكبير"><i data-icon="plus"></i></button>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </section>
+  <section id="print" hidden></section>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <pre hidden id="licenses" lang="en" dir="ltr">__LICENSES__</pre>
+  <script>__SCRIPT__</script>
+</body>
+</html>

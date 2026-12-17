@@ -1,0 +1,61 @@
+name: Windows desktop preview
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-x64:
+    runs-on: windows-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Restore the locked tools and Electron
+        run: |
+          npm ci --ignore-scripts
+          node node_modules/electron/install.js
+      - name: Unit and desktop workflow tests
+        run: |
+          npm test
+          npm run test:desktop
+      - name: Build the unsigned Windows x64 preview
+        shell: pwsh
+        run: |
+          $compiler = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+          if (-not (Test-Path $compiler)) {
+            choco install nsis --yes --no-progress
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          $env:MAKENSIS = $compiler
+          npm run installer:win
+      - name: Check install, launch and uninstall on the disposable runner
+        shell: pwsh
+        run: |
+          $published = "$env:LOCALAPPDATA\Programs\Warraq"
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $setupVersion = (Get-Item "$PWD\dist\Warraq-Setup-x64.exe").VersionInfo.ProductVersion
+          if ($setupVersion -ne $version) { throw "Installer metadata reports $setupVersion, expected $version" }
+          $setup = Start-Process -FilePath "$PWD\dist\Warraq-Setup-x64.exe" -ArgumentList '/S' -Wait -PassThru
+          if ($setup.ExitCode -ne 0 -or -not (Test-Path "$published\Warraq.exe")) { throw "Warraq installer failed" }
+          $preview = Start-Process -FilePath "$published\Warraq.exe" -PassThru
+          try {
+            Start-Sleep -Seconds 6
+            $preview.Refresh()
+            if ($preview.HasExited) { throw "Warraq quit during startup" }
+          } finally {
+            if (-not $preview.HasExited) { Stop-Process -Id $preview.Id }
+          }
+          Start-Sleep -Seconds 2
+          $uninstall = Start-Process -FilePath "$published\Uninstall Warraq.exe" -ArgumentList '/S' -Wait -PassThru
+          if ($uninstall.ExitCode -ne 0 -or (Test-Path "$published\Warraq.exe")) { throw "Warraq uninstall failed" }

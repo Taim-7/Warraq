@@ -1,0 +1,5 @@
+# My library and manual translation
+
+- **My library → Move to Trash…** asks for confirmation. **My library → Trash → Restore** puts the book back without overwriting an active book with the same ID. Permanently delete one app-owned copy only after a separate typed confirmation; there is no Empty Trash action. Moving an open book first saves its current edits; the app then returns to the library. Warraq moves its own manuscript folder on the same device, not the original Word/PDF or exported files. The move includes manuscript assets and local translation drafts.
+- **View → Translation workspace** opens optional human translation of your saved Arabic manuscript. The [translation guide](TRANSLATION.md) covers side-by-side passages, saved review, source changes, English Word export and the retained chapter-draft mode. No text is sent online or written back into the manuscript.
+- Local translation drafts move with the book into or out of Trash. They are separate from ordinary manuscript Word/PDF and backup files.

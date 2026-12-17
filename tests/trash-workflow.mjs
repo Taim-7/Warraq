@@ -1,0 +1,65 @@
+import assert from 'node:assert/strict'
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { tmpdir } from 'node:os'
+import { launch, stop } from './launch.mjs'
+import { docxFixture } from './document-fixture.mjs'
+
+const dir=await mkdtemp(join(tmpdir(),'warraq-trash-proof-'))
+const input=join(dir,'Disposable test source.docx')
+const backup=join(dir,'Independent backup.warraq.json')
+const source=docxFixture()
+await writeFile(input,source)
+let app
+try {
+  const run=await launch(join(dir,'profile')); app=run.app
+  const p=run.page,loc=s=>p.locator(s),act=a=>loc('button[data-action="'+a+'"]:visible').first().click()
+  const open=()=>p.evaluate(async()=>await window.warraq.startup())
+  await p.setViewportSize({width:760,height:550})
+  await app.evaluate(({dialog},io)=>{
+    dialog.showOpenDialog=async ()=>({canceled:false,filePaths:[io.input]})
+    dialog.showSaveDialog=async ()=>({canceled:false,filePath:io.backup})
+  },{input,backup})
+  await loc('#welcome .welcome-import-hint').waitFor()
+  await act('import-document')
+  await loc('dialog.document-import-report h3').filter({hasText:'Disposable test source'}).waitFor()
+  await loc('dialog.document-import-report [data-action=close]').last().click()
+  const {book}=await open()
+  assert.ok(book?.project?.id)
+  await act('backup')
+  await loc('#toast').filter({hasText:'حُفظت'}).waitFor()
+  const saved=await readFile(backup)
+  const revision=await p.evaluate(async book=>await window.warraq.deleteTrashedBook(book,'حذف').then(()=>true,()=>false),book.project.id)
+  assert.equal(revision,false,'an active manuscript cannot be purged')
+  await loc('.wordmark').click()
+  await loc('[data-trash-book]').click()
+  await loc('dialog button[type=submit]').click()
+  await loc('dialog.my-library').waitFor()
+  await act('book-trash')
+  await loc('dialog.book-trash .trash-list [data-restore-book]').waitFor()
+  if(process.env.WARRAQ_SCREENSHOTS) await p.screenshot({path:join(process.env.WARRAQ_SCREENSHOTS,'dedicated-book-trash.png'),animations:'disabled'})
+  await loc('[data-delete-book]').click()
+  const confirmation=loc('dialog.trash-confirm button[type=submit]')
+  assert.equal(await confirmation.isDisabled(),true)
+  await loc('[name=purge-word]').fill('DELETE')
+  assert.equal(await confirmation.isDisabled(),true)
+  await loc('[data-trash-return]').click()
+  await loc('[data-restore-book]').click()
+  await loc('dialog.book-trash').filter({hasText:'المحذوفات فارغة'}).waitFor()
+  await loc('dialog [data-action=library]').click()
+  await loc('[data-open="'+book.project.id+'"]').waitFor()
+  await loc('[data-trash-book]').click()
+  await loc('dialog button[type=submit]').click()
+  await act('book-trash')
+  await loc('[data-delete-book]').click()
+  await loc('[name=purge-word]').fill('حذف')
+  assert.equal(await confirmation.isEnabled(),true)
+  await confirmation.click()
+  await loc('#toast').filter({hasText:'حُذفت نسخة ورّاق'}).waitFor()
+  assert.deepEqual(await readFile(input),Buffer.from(source))
+  assert.deepEqual(await readFile(backup),saved)
+  assert.deepEqual(await p.evaluate(async()=>await window.warraq.trashList()),[])
+  assert.deepEqual(await p.evaluate(async()=>await window.warraq.shelf()),[])
+  assert.deepEqual(run.errors,[])
+  console.log('✓ First-run copy import and standalone Trash, undo/restore, typed irreversible action refused on active books, original and backup byte-for-byte unchanged.')
+} finally { await stop(app); await rm(dir,{recursive:true,force:true}) }

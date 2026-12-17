@@ -1,0 +1,45 @@
+{
+  "name": "arabic-book-studio",
+  "private": true,
+  "version": "0.14.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "npm run build && electron .",
+    "build": "tsc --noEmit && node scripts/build.mjs",
+    "test": "node --test tests/book.test.ts tests/project.test.ts tests/sources.test.ts tests/local-books.test.ts tests/shamela-contract.test.ts tests/publication.test.ts tests/manuscript-search.test.ts tests/source-lookup.test.ts tests/research-categories.test.ts tests/spelling.test.ts tests/trash.test.ts tests/note-series.test.ts tests/author-publication.test.ts tests/prose-review.test.ts",
+    "start": "electron .",
+    "test:desktop": "npm run build && node --test tests/source-filters.test.ts tests/document-import.test.mjs tests/word-fidelity.test.mjs && node tests/desktop.mjs && node tests/source-workflow.mjs && node tests/ribbon-workflow.mjs && node tests/interface-workflow.mjs && node tests/book-output-workflow.mjs && node tests/author-workflow.mjs && node tests/publication-workflow.mjs && node tests/inline-source-workflow.mjs && node tests/quote-format-workflow.mjs && node tests/local-books-workflow.mjs && node tests/local-book-folder-workflow.mjs && node tests/shamela-workflow.mjs && node tests/import-workflow.mjs && node tests/word-fidelity-workflow.mjs && node tests/pdf-reflow-workflow.mjs && node tests/workspace-workflow.mjs && node tests/recovery-workflow.mjs && node tests/reader-return-workflow.mjs && node tests/find-keyboard-workflow.mjs && node tests/dialog-focus-workflow.mjs && node tests/source-lookup-workflow.mjs && node tests/large-import-workflow.mjs && node tests/translation-segments-workflow.mjs && node tests/pdf-columns-workflow.mjs && node tests/local-translation-workflow.mjs && node tests/research-categories-workflow.mjs && node tests/illustrations-workflow.mjs && node tests/draft-spelling-workflow.mjs && node tests/trash-workflow.mjs && node tests/note-series-workflow.mjs && node tests/typed-pdf-workflow.mjs && node tests/page-view-range-workflow.mjs && node tests/author-order-styles-workflow.mjs && node tests/prose-indent-workflow.mjs && node tests/volume-order-workflow.mjs && node tests/print-spread-notes-workflow.mjs",
+    "benchmark": "node tests/benchmark.ts",
+    "package:win": "npm run build && node scripts/package-win.mjs",
+    "installer:win": "npm run package:win && node scripts/installer.mjs"
+  },
+  "dependencies": {
+    "@fontsource/amiri": "5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "5.3.1",
+    "@fontsource/noto-naskh-arabic": "5.3.1",
+    "@tiptap/core": "3.35.2",
+    "@tiptap/pm": "3.35.2",
+    "@tiptap/starter-kit": "3.35.2",
+    "dictionary-en-gb": "3.0.0",
+    "docx": "9.17.0",
+    "hunspell-asm": "4.0.2",
+    "lucide": "1.93.0",
+    "pdfjs-dist": "6.5.438",
+    "saxes": "6.0.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "@types/node": "26.6.12",
+    "electron": "45.7.0",
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "playwright-core": "1.66.0",
+    "typescript": "5.9.3"
+  },
+  "productName": "Warraq",
+  "author": "Warraq Development",
+  "main": "dist/app/main.cjs"
+}

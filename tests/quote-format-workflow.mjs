@@ -1,0 +1,111 @@
+import assert from 'node:assert/strict'
+import { mkdtemp, rm } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { launch, stop } from './launch.mjs'
+
+const dir = await mkdtemp(join(tmpdir(), 'warraq-format-'))
+let app
+try {
+  const { app: opened, page:p, errors } = await launch(join(dir, 'profile'))
+  app = opened
+  const loc = s => p.locator(s)
+  const act = a => loc(`button[data-action="${a}"]:visible`).first().click()
+  const field = n => loc(`dialog [name="${n}"]`)
+  const submit = () => loc('dialog button[type=submit]:visible').click()
+  const inline = () => loc('dialog [name=presentation][value=inline]')
+  const box = () => loc('dialog [name=presentation][value=box]')
+  await p.setViewportSize({width:760,height:550})
+  await app.evaluate(({ Menu }) => {
+    Menu.prototype.popup = function (opts = {}) {
+      const choice = this.items.find(r => ['خصائص العنصر…', 'Object properties…'].includes(r.label))
+      choice?.click(choice, opts.window, {})
+      opts.callback?.()
+    }
+  })
+  await loc('#welcome').waitFor()
+  await act('new')
+  await field('title').fill('الاقتباس في الحجة')
+  await submit()
+  await loc('#title').filter({hasText:'الاقتباس في الحجة'}).waitFor()
+  const paragraph = loc('#editor .ProseMirror > p').first()
+  await paragraph.click()
+  await p.keyboard.insertText('قبل الاقتباس. ')
+  await loc('#tab-insert').click()
+  await act('insert-quote')
+  assert.equal(await inline().isChecked(), true)
+  assert.equal(await field('align').isVisible(), false)
+  assert.equal(await box().isVisible(), true)
+  assert.ok(await loc('#modal').evaluate(el => el.scrollWidth <= el.clientWidth + 2))
+  await field('text').fill('نص أضفته بنفسي.')
+  await field('source').fill('دفتر الكاتب')
+  await field('locator').fill('ص ٢')
+  await submit()
+  await paragraph.filter({hasText:'نص أضفته بنفسي.'}).waitFor()
+  assert.match(await paragraph.innerText(), /قبل الاقتباس\. نص أضفته بنفسي\./u)
+  assert.equal(await loc('#editor .quote-box').count(), 0)
+  assert.equal(await paragraph.locator('sup[data-warraq-note]').count(), 1)
+  assert.match(JSON.parse(await paragraph.locator('sup[data-warraq-note]').getAttribute('data-warraq-note')).text, /دفتر الكاتب، ص ٢/u)
+  assert.equal(await paragraph.locator('[data-warraq-source-quote]').count(), 0)
+  await loc('#saved[data-status=ok]').waitFor()
+
+  await loc('#tab-insert').click()
+  await act('insert-quran')
+  await field('surah-search').fill('112')
+  await loc('[data-sura="112"]').click()
+  await loc('#ayah-excerpt-text').waitFor()
+  assert.equal(await inline().isChecked(), true)
+  await box().check()
+  const quran = loc('#ayah-excerpt-text')
+  await quran.focus()
+  await quran.evaluate(el => {
+    el.setSelectionRange(0, el.value.indexOf(' '))
+    el.dispatchEvent(new Event('select'))
+  })
+  assert.equal(await box().isChecked(), true, 'an explicit box choice survives selecting an excerpt')
+  await loc('#insert-ayah-excerpt').click()
+  const qbox = loc('#editor [data-warraq-box]')
+  await qbox.waitFor()
+  const before = JSON.parse(await qbox.getAttribute('data-warraq-box'))
+  await qbox.click({button:'right'})
+  await loc('[data-quote-as-inline]').click()
+  const qinline = loc('#editor [data-warraq-source-quote]')
+  await qinline.waitFor()
+  const after = JSON.parse(await qinline.getAttribute('data-warraq-source-quote'))
+  assert.deepEqual(after, before)
+  assert.equal(await loc('#editor [data-warraq-box]').count(), 0)
+  await loc('#editor .ProseMirror:focus').waitFor()
+  await p.keyboard.press('Control+z')
+  await qbox.waitFor()
+  assert.deepEqual(JSON.parse(await qbox.getAttribute('data-warraq-box')), before)
+  assert.equal(await qinline.count(), 0)
+  await loc('#saved[data-status=ok]').waitFor()
+
+  await loc('#tab-file').click()
+  await loc('#ribbon-file [data-action=settings]').click()
+  await field('locale').selectOption('en')
+  await loc('dialog button[type=submit]').click({noWaitAfter:true})
+  await p.getByRole('tab',{name:'Home',exact:true}).waitFor()
+  await loc('#tab-insert').click()
+  await act('insert-quran')
+  await field('surah-search').fill('112')
+  await loc('[data-sura="112"]').click()
+  await quran.waitFor()
+  await p.getByText('Inline at cursor',{exact:true}).waitFor()
+  await p.getByText('In a separate box',{exact:true}).waitFor()
+  assert.equal(await loc('html').getAttribute('dir'), 'ltr')
+  assert.equal(await quran.evaluate(e => getComputedStyle(e).direction), 'rtl')
+  assert.equal(await loc('#insert-ayah-excerpt').isVisible(), true)
+  assert.ok(await p.evaluate(() => {
+    const edge = document.querySelector('#ayah-excerpt-text').getBoundingClientRect().bottom
+    const footer = document.querySelector('.quran-picker .source-insert-actions').getBoundingClientRect().top
+    return edge <= footer
+  }), 'the verse field fits above the sticky buttons at the minimum window size')
+  assert.ok(await loc('#modal').evaluate(el => el.scrollWidth <= el.clientWidth + 2))
+  if (process.env.WARRAQ_SCREENSHOTS) await p.screenshot({path:join(process.env.WARRAQ_SCREENSHOTS,'inline-quote-english-760.png')})
+  assert.deepEqual(errors, [])
+  console.log('✓ Editable manual inline text and note, explicit box selection, reversible unboxing, and English/RTL Quran picker at 760 px.')
+} finally {
+  await stop(app)
+  await rm(dir, {recursive:true,force:true})
+}
